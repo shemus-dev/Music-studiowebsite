@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base text-ink font-body;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Signature: level-meter bars used in the hero + as a loading/divider motif */
+.level-meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 28px;
+}
+
+.level-meter span {
+  display: block;
+  width: 4px;
+  height: 100%;
+  transform-origin: bottom;
+  @apply bg-amber rounded-sm animate-level;
+}
+.level-meter span:nth-child(2) { animation-delay: 0.1s; @apply bg-rust; }
+.level-meter span:nth-child(3) { animation-delay: 0.2s; }
+.level-meter span:nth-child(4) { animation-delay: 0.3s; @apply bg-rust; }
+.level-meter span:nth-child(5) { animation-delay: 0.15s; }
+.level-meter span:nth-child(6) { animation-delay: 0.25s; @apply bg-rust; }
+.level-meter span:nth-child(7) { animation-delay: 0.05s; }
